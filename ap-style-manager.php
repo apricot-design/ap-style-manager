@@ -3,19 +3,19 @@
 Plugin Name: AP Style Tag Manager
 Plugin URI: https://apricot-design.com/
 Description: エディターで使用するスタイルやHTMLテンプレートをJSONで管理し、ボタンから簡単に挿入できるプラグイン
-Version: 1.2.2
+Version: 1.2.3
 Author: Apricot Design
 Author URI: https://apricot-design.com/
 License: GPL2+
 Text Domain: ap-style-manager
-Update URI: https://github.com/hirabayashi-apricot/ap-style-manager
+Update URI: https://github.com/apricot-design/ap-style-manager
 */
 
 require_once __DIR__ . '/vendor/plugin-update-checker/plugin-update-checker.php';
 use YahnisElsts\PluginUpdateChecker\v5\PucFactory;
 /* 更新はGitHubのリリースから配る */
 $updateChecker = PucFactory::buildUpdateChecker(
-	'https://github.com/hirabayashi-apricot/ap-style-manager/',
+	'https://github.com/apricot-design/ap-style-manager/',
 	__FILE__,
 	'ap-style-manager'
 );

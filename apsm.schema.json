@@ -1,6 +1,6 @@
 {
 	"$schema": "https://json-schema.org/draft/2020-12/schema",
-	"$id": "https://github.com/hirabayashi-apricot/ap-style-manager/blob/main/apsm.schema.json",
+	"$id": "https://github.com/apricot-design/ap-style-manager/blob/main/apsm.schema.json",
 	"title": "AP Style Tag Manager の設定（テーマの apsm.json）",
 	"description": "キーは base（すべての投稿タイプで使う）または投稿タイプ名（post・カスタム投稿タイプ）。それぞれに styles（選択した文字のタグを上書きする）と blocks（タグで囲む）を持つ。",
 	"type": "object",
@@ -43,7 +43,7 @@
 	},
 	"examples": [
 		{
-			"$schema": "https://raw.githubusercontent.com/hirabayashi-apricot/ap-style-manager/main/apsm.schema.json",
+			"$schema": "https://raw.githubusercontent.com/apricot-design/ap-style-manager/main/apsm.schema.json",
 			"base": {
 				"styles": [
 					{ "title": "注釈", "inline": "small", "attributes": { "class": "c-note" }, "description": "本文中の補足に使う。見出しには使わない" }
