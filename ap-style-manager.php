@@ -3,7 +3,7 @@
 Plugin Name: AP Style Tag Manager
 Plugin URI: https://apricot-design.com/
 Description: エディターで使用するスタイルやHTMLテンプレートをJSONで管理し、ボタンから簡単に挿入できるプラグイン
-Version: 1.2.3
+Version: 1.2.4
 Author: Apricot Design
 Author URI: https://apricot-design.com/
 License: GPL2+
@@ -28,6 +28,12 @@ function apsm_path(){
 function apsm_url(){
 	return plugin_dir_url(__FILE__);
 }
+/* プラグインのJS・CSSのURLに、ファイルの更新時刻を付ける（1.2.4〜）。
+   会社のテーマのひな形（functions/settings.php）は、管理画面でも ?ver= を消すので、別の名前の印にする。
+   ?ver= だけだと、更新しても古いJSが残り、設定の画面が空に見えた（1.0.1→1.2.3、栁橋脳神経外科のステージング） */
+function apsm_asset_url($file){
+	return apsm_url() . $file . '?apsm=' . filemtime(apsm_path() . $file);
+}
 /* 管理画面メニュー */
 add_action('admin_menu', function () {
 	add_options_page(
@@ -45,14 +51,16 @@ add_action('admin_enqueue_scripts', function ($hook) {
 	}
 	wp_enqueue_script(
 		'apsm-admin',
-		apsm_url() . 'admin.js',
+		apsm_asset_url('admin.js'),
 		[],
-		false,
+		null,
 		true
 	);
 	wp_enqueue_style(
 		'apsm-admin',
-		apsm_url() . 'admin.css'
+		apsm_asset_url('admin.css'),
+		[],
+		null
 	);
 });
 /* JSON */
@@ -387,8 +395,8 @@ add_filter('tiny_mce_before_init', function ($init) {
 });
 
 add_filter('mce_external_plugins', function ($plugins) {
-	/* 更新したときに古いJSが残らないよう、ファイルの更新時刻を付ける（1.2.2〜） */
-	$plugins['apsm_buttons'] = apsm_url() . 'tinymce-plugin.js?ver=' . filemtime(apsm_path() . 'tinymce-plugin.js');
+	/* 更新したときに古いJSが残らないよう、ファイルの更新時刻を付ける（1.2.2〜。1.2.4〜は ?apsm=） */
+	$plugins['apsm_buttons'] = apsm_asset_url('tinymce-plugin.js');
 	return $plugins;
 });
 
@@ -435,9 +443,9 @@ add_action('admin_enqueue_scripts', function ($hook) {
 	}
 	wp_enqueue_script(
 		'apsm-editor',
-		apsm_url() . 'editor.js',
+		apsm_asset_url('editor.js'),
 		['quicktags'],
-		filemtime(apsm_path() . 'editor.js'),
+		null,
 		true
 	);
 	wp_enqueue_media();
